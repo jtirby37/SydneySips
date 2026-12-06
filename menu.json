@@ -21,8 +21,10 @@
       "name": "Frosted Gingy",
       "description": "A gingerbread-inspired drink finished with a sweet, white chocolate frosted topping."
     },
-    {"name": "Mapple Butter Magic",
-      "description": "A maple infused latte with smooth espresso, topped with a maple cloud"}
+    {
+      "name": "Maple Butter Magic",
+      "description": "A maple infused latte with smooth espresso, topped with a maple cloud"
+    }
   ],
   "syrups": [
     "Banana",
@@ -32,7 +34,9 @@
     "Sugar Cookie",
     "White Chocolate Peppermint",
     "Honey",
-    "Maple"
+    "Maple",
+    "Gingerbread",
+    "Cookie Butter"
   ],
   "milks": [
     "Whole",
@@ -62,6 +66,7 @@
     "Vanilla",
     "Salted Caramel",
     "Sugar Cookie",
-    "Maple"
+    "Maple",
+    "Peppermint Chocolate"
   ]
 }
