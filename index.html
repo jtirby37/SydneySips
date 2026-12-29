@@ -58,6 +58,62 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;back
 @media(max-height:650px){.builder-preview{position:relative;top:auto}}
 @media(max-width:360px){.builder-preview{grid-template-columns:42% 1fr;padding:9px 10px;min-height:145px;gap:8px}.builder-preview svg{width:100%;height:auto}}
 @media(prefers-reduced-motion:reduce){.sip-steam path,.sip-pour,.sip-rise,.sip-swirl,.sip-ice,.sip-foam,.sip-drizzle,.sip-cup-enter,.hero,.order-tile,.menu-card{animation:none!important}.sip-pour{display:none}}
+:root{--bg:#fdfaf7;--card:#fff;--chip:#f4d9d8;--acc:#344c3a}
+body{background:var(--bg)}
+body:before{content:"";display:block;height:18px;background:repeating-linear-gradient(90deg,#ecaeb1 0 24px,#f9d9d5 24px 48px);mask:radial-gradient(12px 9px at 50% 9px,#000 96%,transparent 100%) 0 0/24px 18px,linear-gradient(#000 0 0) top/100% 9px no-repeat}
+main{padding-inline:clamp(14px,4.6vw,24px);padding-top:max(14px,env(safe-area-inset-top))}
+.mast{margin-bottom:18px}.wordmark img{width:58px;height:58px}.wordmark{font-size:clamp(20px,6vw,27px)}.mast button{min-height:44px}
+.welcome{position:relative;display:grid;grid-template-columns:54% 46%;align-items:center;background:#f5d2cf;border-radius:26px;overflow:hidden;color:var(--acc);margin:0 0 14px;container-type:inline-size}
+.intro{padding:23px 0 23px 5cqw;z-index:1;pointer-events:none}
+.kicker,.brew span{font-size:clamp(8px,2.5cqw,11px);text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:#75433b}
+.intro h1{font-size:8.8cqw;line-height:1.04;margin:13px -18% 14px 0;letter-spacing:-.055em;color:var(--acc)}
+.intro em{font-family:Georgia,serif;font-weight:400}
+.intro p{font-size:clamp(13px,3.7cqw,16px);line-height:1.45;margin:0}
+.brew{padding:0 0 17px;background:none;text-align:center;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.brew svg{width:104%;margin:0 7% 5px 0;overflow:visible}
+.brew span{letter-spacing:.07em}.stream,.ripple{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+.mix .stream{animation:flow 1.25s ease both;stroke-dasharray:75}
+.mix .fillup{animation:fillup 1.4s cubic-bezier(.3,.1,.2,1) both}
+.mix .cube{animation:dropice .85s both}
+.mix .ripple{animation:ripple .52s .24s 2;transform-origin:105px 56px}
+.mix .ribbon{animation:blend 1.7s both;transform-origin:105px 180px}
+.menu-card:hover svg,.menu-card:focus-visible svg{transform:translateY(-3px) rotate(-5deg)}.menu-card svg{transition:transform .3s}
+@keyframes flow{0%{stroke-dashoffset:75;opacity:0}16%,75%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-75;opacity:0}}
+@keyframes ripple{from{transform:scale(.15);opacity:1}to{transform:scale(1.7);opacity:0}}
+@keyframes fillup{0%,12%{transform:translateY(164px)}75%{transform:translateY(-4px)}}
+@keyframes dropice{0%{transform:translateY(-124px)}65%{transform:translateY(10px)}83%{transform:translateY(-4px)}100%{transform:none}}
+@keyframes blend{from{transform:scaleX(1.6) skewX(18deg)}65%{transform:scaleX(.84) skewX(-8deg)}}
+}
+.big.order-tile{font:600 23px/1.2 Fraunces,Georgia,serif;color:var(--acc);padding:16px 54px 16px 20px;border-radius:20px;margin:0 0 12px;opacity:1}
+.big.order-tile small{font:500 13px/1.4 'DM Sans',sans-serif;letter-spacing:0;margin-top:4px}
+.big.order-tile.lead,.big.order-tile.lead small{background:var(--acc);color:#fffaf5;border-color:var(--acc)}
+.order-tile:after{content:"→";top:50%;transform:translateY(-50%);font:24px sans-serif}
+.order-tile.lead:after{color:#ffd8d5}.order-tile.off:after{content:"♡"}
+.rewards{margin-top:22px;padding:17px 18px;background:#f4d9d880;border-radius:20px}
+.rewards h2{font-size:24px;margin:0 0 15px}.rewards .mut{font-size:13px;color:#604f47}
+.in{font-size:16px}.chip,.primary{border-radius:24px}.chip[aria-pressed=true]{background:var(--acc);color:white}
+.menu-card{border-radius:24px;padding:12px;min-height:118px}.menu-card .art{flex-basis:30%;height:auto;aspect-ratio:1;border-radius:18px}
+.menu-copy{font:600 23px/1.1 Fraunces,Georgia,serif;color:var(--acc)}.menu-copy small{font:500 14px/1.4 'DM Sans',sans-serif}
+.builder-preview{background:#f6dcd8;border:none;border-radius:24px;min-height:0;box-shadow:0 5px 0 var(--bg)}
+.builder-preview svg{max-height:min(23vh,194px)}.builder-preview strong{overflow-wrap:anywhere}
+.bar{background:#fdfaf7ef}.bar .primary{max-width:496px}
+@media(max-width:370px){.mast>.eyebrow{display:none}.menu-card{gap:9px}.menu-copy{font-size:19px}}
+@media(min-width:850px){
+main:has(.welcome){max-width:1020px;display:grid;grid-template-columns:1.1fr 1fr;column-gap:36px;align-content:start}
+main:has(.welcome) :is(.mast,.footer-note){grid-column:1/-1}
+.welcome{grid-row:2/5;grid-column:1;margin:0;grid-template-columns:1fr;justify-items:center;text-align:center}
+.intro{padding:24px 0 0}.intro h1{margin:8px 0}.intro p br{display:none}.intro p br:after{content:" "}.intro p{display:none}.brew{width:53%}
+.rewards{margin-top:5px}
+}
+@media(prefers-reduced-motion:reduce){.brew span{display:none}.brew{cursor:default}}
+.intro h1{font-size:8.42cqw}.intro em{margin-left:.07em}
+@media(max-width:389px){.mast>.eyebrow{display:none}}
+@media(min-width:850px){main:has(.welcome){min-height:0;padding-bottom:30px}}
+@media(prefers-reduced-motion:no-preference){
+.builder-preview .sip-ice{animation:dropice .72s both}
+.builder-preview .sip-swirl{animation:sip-swirl 1s ease both,blend 1.2s ease both}
+}
 </style>
 </head>
 <body><main id="app"></main>
@@ -104,7 +160,36 @@ function orderText(items){
 function smsHref(items){return "sms:"+CFG.phone+"?&body="+encodeURIComponent(orderText(items))}
 function go(v){S.view=v;S.msg="";render();window.scrollTo(0,0)}
 function reset(){S.awarded=false;S.redeem=-1}
-function mast(){return '<header class="mast"><div class="wordmark"><img alt="" src="'+AS.logo+'"><span>Sydney’s Sips<small>THE LITTLE COFFEE CLUB</small></span></div>'+(S.view!=="home"?'<button data-go="home" aria-label="Return home">Home</button>':'<span class="eyebrow" style="margin:0;color:var(--brown);font-size:9px">Made with love</span>')+'</header>'}
+function welcome(){return `<section class="welcome">
+<div class="intro"><span class="kicker">Sydney’s home café</span>
+<h1>Good things<br>are <em>brewing.</em></h1>
+<p>Made just for you<br>by Sydney.</p></div>
+<button class="brew mix" aria-label="Replay the iced latte pour" onclick="this.classList.remove('mix');void this.offsetWidth;this.classList.add('mix')">
+<svg viewBox="0 0 210 248" aria-hidden="true">
+<defs>
+<linearGradient id="latte" x2=".1" y2="1"><stop stop-color="#421f10"/><stop offset=".23" stop-color="#864421"/><stop offset=".55" stop-color="#c47c47"/><stop offset="1" stop-color="#f9d7ab"/></linearGradient>
+<linearGradient id="crystal"><stop stop-color="#fff" stop-opacity=".75"/><stop offset=".2" stop-color="#fff" stop-opacity=".05"/><stop offset=".78" stop-color="#fff" stop-opacity=".02"/><stop offset=".95" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+<clipPath id="tumbler"><path d="M36 59H174L159 211Q106 233 51 211Z"/></clipPath>
+</defs>
+<ellipse cx="109" cy="222" rx="82" ry="12" fill="#9e5245" opacity=".18"/>
+<g fill="#fff9eb" stroke="#985448" stroke-width="1.5"><path d="M22 86q0 17 12 18-12 1-12 18 0-17-12-18 12-1 12-18ZM184 151q0 12 10 13-10 1-10 13 0-12-10-13 10-1 10-13Z"/></g>
+<path d="M31 51Q104 25 179 51L163 216Q107 241 47 216Z" fill="#fff5e4" stroke="#774534" stroke-width="2"/>
+<g clip-path="url(#tumbler)">
+<path fill="#ffe2bc" d="M30 80H180V230H30Z"/>
+<g class="fillup"><path fill="url(#latte)" d="M30 58H180V230H30Z"/>
+<path class="ribbon" fill="#ffe4bf" opacity=".76" d="M30 87C47 134 145 108 123 164S49 196 47 235H29ZM182 90C130 111 187 142 130 178S92 215 90 235H185Z"/>
+<path fill="none" stroke="#fff1cd" opacity=".64" stroke-width="5" d="M32 127C80 166 139 122 84 171S86 198 97 200M144 87Q176 144 131 163"/>
+</g>
+${[[50,74,-13],[107,94,18],[122,62,11],[63,121,22],[84,54,-7]].map(([x,y,r],i)=>'<g transform="translate('+x+' '+y+') rotate('+r+' 19 18)"><g class="cube" style="animation-delay:'+i*.08+'s"><rect width="38" height="36" rx="9" fill="#ffe3bc" fill-opacity=".43" stroke="#fff5df"/><path d="M5 18V9Q5 5 12 5H25" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>').join('')}
+<rect x="35" y="50" width="140" height="182" fill="url(#crystal)"/></g>
+<ellipse cx="105" cy="53" rx="74" ry="15" fill="#fff" fill-opacity=".18" stroke="#875036" stroke-width="2"/>
+<ellipse cx="105" cy="58" rx="65" ry="9" fill="#874621" stroke="#e6aa77" stroke-width="3"/>
+<path d="M42 67L55 199M168 69L155 199" stroke="#fff9ef" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+<clipPath id="badge"><circle cx="105" cy="150" r="34"/></clipPath><image href="${AS.logo}" x="70" y="115" width="70" height="70" clip-path="url(#badge)"/>
+<path class="stream" d="M104 -8Q100 25 106 56" fill="none" stroke="#643015" stroke-width="9" stroke-linecap="round"/>
+<ellipse class="ripple" cx="105" cy="56" rx="37" ry="6" fill="none" stroke="#ffdaa8" stroke-width="2"/>
+</svg><span>↻ Tap to pour</span></button></section>`}
+function mast(){return '<header class="mast"><div class="wordmark"><img alt="Dunkin" src="'+AS.logo+'"><span>Sydney’s Sips<small>THE LITTLE COFFEE CLUB</small></span></div>'+(S.view!=="home"?'<button data-go="home" aria-label="Return home">Home</button>':'<span class="eyebrow" style="margin:0;color:var(--brown);font-size:9px">Made with love ♡</span>')+'</header>'}
 function head(sub){return '<section class="hero'+(S.view==="home"?'':' compact')+'"><span class="eyebrow">Your neighborhood coffee club</span><h1>'+(S.view==="home"?'Good things<br>are brewing.':esc(sub))+'</h1><p class="hero-copy">'+(S.view==="home"?'A little coffee, a little joy. Made just for you by Sydney.':'One sip closer to a good day.')+'</p><img class="logo" alt="Sydney’s Sips Coffee Co." src="'+AS.logo+'"></section>'}
 function flavorColor(name,cat){
  var n=String(name||"").toLowerCase();
@@ -126,7 +211,7 @@ function cupArt(kind,iced,milk,foam,frothy,o,fx){
  var body=iced?"M60 50H160L148 182Q146 190 137 190H83Q74 190 72 182Z":kind==="americano"?"M60 79H158V158Q158 180 137 180H81Q60 180 60 158Z":"M42 91H174V111Q174 180 108 180T42 111Z";
  var coffee=milk?"#bd8b65":"#613b2c",light=milk?"#edd0ad":"#b37a4c";
  var surface=top+ (iced?16:0), art="";
- var defs='<defs><linearGradient id="'+gid+'-coffee" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="'+light+'"/><stop offset="1" stop-color="'+coffee+'"/></linearGradient><linearGradient id="'+gid+'-glass"><stop stop-color="#fff" stop-opacity=".62"/><stop offset=".28" stop-color="#fff" stop-opacity=".04"/><stop offset=".78" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".43"/></linearGradient><linearGradient id="'+gid+'-ceramic"><stop stop-color="#fae4dd"/><stop offset=".5" stop-color="#fff4e7"/><stop offset="1" stop-color="#d5a19d"/></linearGradient><clipPath id="'+gid+'-clip"><path d="'+body+'"/></clipPath></defs>';
+ var defs='<defs><linearGradient id="'+gid+'-coffee" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="'+(iced?"#693315":light)+'"/><stop offset=".48" stop-color="'+coffee+'"/><stop offset="1" stop-color="'+(iced?light:coffee)+'"/></linearGradient><linearGradient id="'+gid+'-glass"><stop stop-color="#fff" stop-opacity=".62"/><stop offset=".28" stop-color="#fff" stop-opacity=".04"/><stop offset=".78" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".43"/></linearGradient><linearGradient id="'+gid+'-ceramic"><stop stop-color="#fae4dd"/><stop offset=".5" stop-color="#fff4e7"/><stop offset="1" stop-color="#d5a19d"/></linearGradient><clipPath id="'+gid+'-clip"><path d="'+body+'"/></clipPath></defs>';
  art+='<ellipse cx="110" cy="204" rx="74" ry="10" fill="#74483d" opacity=".12"/>';
  if(!iced){
  art+='<ellipse cx="108" cy="190" rx="80" ry="13" fill="#d9b6aa" stroke="#a77d72" stroke-width="1.5"/><ellipse cx="108" cy="187" rx="73" ry="10" fill="#fff2e6"/><path d="M'+(R-3)+' '+(top+17)+'h12q32 0 27 26t-38 27" fill="none" stroke="#a77d72" stroke-width="15" stroke-linecap="round"/><path d="M'+(R-3)+' '+(top+17)+'h12q32 0 27 26t-38 27" fill="none" stroke="#f5d6ce" stroke-width="10" stroke-linecap="round"/><path d="'+body+'" fill="url(#'+gid+'-ceramic)" stroke="#a77d72" stroke-width="2"/><ellipse cx="'+mid+'" cy="'+top+'" rx="'+((R-L)/2)+'" ry="15" fill="url(#'+gid+'-coffee)" stroke="#a77d72" stroke-width="2"/>';
@@ -136,7 +221,7 @@ function cupArt(kind,iced,milk,foam,frothy,o,fx){
  }else{
  art+='<path d="'+body+'" fill="#fffaf2" stroke="#a77d72" stroke-width="2"/><g clip-path="url(#'+gid+'-clip)"><rect class="'+(/^(temp|milk)$/.test(fx)?"sip-rise":"")+'" x="55" y="'+surface+'" width="110" height="135" fill="url(#'+gid+'-coffee)"/>';
  if(syrup)art+='<path class="'+(fx==="syrup"?"sip-rise":"")+'" d="M58 177q52-11 104 0v20H58Z" fill="'+sc+'" opacity=".9"/>';
- if(milk)art+='<g class="'+(fx==="milk"?"sip-swirl":"")+'" fill="none" stroke="'+mc+'" stroke-width="8" stroke-linecap="round" opacity=".72"><path d="M55 104q25-20 52 0t55 0M58 133q25-17 48 0t56 0M62 156q20-13 44 0t53 0"/></g>';
+ if(milk)art+='<g class="'+(fx==="milk"?"sip-swirl":"")+'" fill="none" stroke="'+mc+'" stroke-width="8" stroke-linecap="round" opacity=".72"><path d="M48 86C64 142 160 94 119 151S68 160 59 194M165 91C137 122 170 145 120 180T90 204"/></g>';
  if(sauce)art+='<path class="'+(fx==="sauce"?"sip-drizzle":"")+'" d="M66 68q18 17 5 47t13 41M153 71q-15 15-4 37t-9 34" fill="none" stroke="'+dc+'" stroke-width="5" opacity=".9" stroke-linecap="round"/>';
  var cubes=[[72,72,-12],[120,79,12],[91,106,9],[124,122,-10],[77,143,18],[115,153,-9]],n=o.ice==="Less ice"?2:o.ice==="More ice"?6:4;
  for(var i=0;i<n;i++){var q=cubes[i];art+='<g class="'+(/^(temp|ice)$/.test(fx)?"sip-ice":"")+'" style="animation-delay:'+(i*55)+'ms"><rect x="'+q[0]+'" y="'+q[1]+'" width="26" height="25" rx="5" transform="rotate('+q[2]+' '+(q[0]+13)+' '+(q[1]+12)+')" fill="#fff9ed" fill-opacity=".5" stroke="#fffaf4" stroke-opacity=".9" stroke-width="1.5"/></g>'}
@@ -173,10 +258,12 @@ function sendBlock(items,id){
 function render(){
   var h="",fav=getFav(),v=S.view,ts=tiers();
   if(v==="home"){
-    h=head("")+'<div class="pts">'+nameBox()+'</div>'+
-    (ts.length?'<div class="mut" style="margin:-4px 2px 14px">'+per()+' point per drink. '+ts.map(function(t){return t.points+' pts: '+esc(t.reward)}).join(' · ')+'</div>':'')+
-    '<h2 class="section-title">Your next sip</h2><button class="big order-tile lead" data-act="new">Order a coffee<small>Explore the menu and make it yours.</small></button>'+
-    '<button class="big order-tile'+(fav?'':' off')+'" data-act="reorder">The usual<small>'+(fav?fav.length+(fav.length>1?" drinks":" drink")+" from your last order":"Send an order first and it’s saved here")+'</small></button>';
+    h=welcome()+
+    '<button class="big order-tile lead" data-act="new">Order a coffee<small>Explore the menu and make it yours.</small></button>'+
+    '<button class="big order-tile'+(fav?'':' off')+'" data-act="reorder">The usual<small>'+(fav?fav.length+(fav.length>1?" drinks":" drink")+" from your last order":"Send an order first and it’s saved here")+'</small></button>' +
+    '<section class="rewards"><h2>Sip Rewards</h2>'+nameBox()+
+    (ts.length?'<div class="mut" style="margin:10px 0 0">'+per()+' point per drink. '+ts.map(function(t){return t.points+' pts: '+esc(t.reward)}).join(' · ')+'</div>':'')+
+    '</section>';
   }else if(v==="pick"){
     h=back("home")+'<h2>What kind of drink?</h2>'+
     menuCard("special","Sydney’s Specials","Signature sips, made her way")+
