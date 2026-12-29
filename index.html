@@ -245,7 +245,20 @@ function grp(label,f,vals){
 function nameBox(){
   return '<label class="lbl" for="nm" style="margin-top:0">Your name (for rewards)</label><input class="in" id="nm" value="'+esc(S.name)+'" placeholder="Add your name to earn points" autocomplete="given-name"><div class="mut" id="ptsline">'+ptsLine()+'</div>';
 }
+function unavailable(items){
+ return items.some(it=>{
+   const prefix="Sydney’s Special: "
+   if(it.name.startsWith(prefix)&&!CFG.specials.some(x=>prefix+spx(x).name===it.name))return true
+   return it.detail.some(d=>{
+    for(const [p,k] of [["Syrup: ","syrups"],["Sauce: ","sauces"],["Cold foam: ","foams"]]){
+     if(d.startsWith(p))return !(CFG[k]||[]).includes(d.slice(p.length))
+    }
+    return d.endsWith(" milk")&&d!=="No milk"&&!CFG.milks.includes(d.slice(0,-5))
+   })
+ })
+}
 function sendBlock(items,id){
+  if(unavailable(items))return '<p class="pts" role="alert">An item is no longer available. Remove it or start a new order.</p>' 
   var c=calc(items),h='<div class="pts">'+nameBox()+'</div>',ts=tiers(),p=pts();
   if(key()&&!S.awarded){
     var av=ts.map(function(t,i){return p>=t.points?'<button class="chip" aria-pressed="'+(S.redeem===i)+'" data-redeem="'+i+'">Use '+t.points+' pts: '+esc(t.reward)+'</button>':""}).join("");
@@ -266,9 +279,9 @@ function render(){
     '</section>';
   }else if(v==="pick"){
     h=back("home")+'<h2>What kind of drink?</h2>'+
-    menuCard("special","Sydney’s Specials","Signature sips, made her way")+
+    (CFG.milks.length?menuCard("special","Sydney’s Specials","Signature sips, made her way"):'<p class="pts">Milk is sold out. Lattes and specials are unavailable.</p>')+
     menuCard("americano","Americano","Espresso, water and your favorite add-ins")+
-    menuCard("latte","Latte","Silky milk, espresso and your favorite flavors");
+    (CFG.milks.length?menuCard("latte","Latte","Silky milk, espresso and your favorite flavors"):"");
   }else if(v==="special"){
     h=back("pick")+'<h2>Sydney’s Specials</h2>'+(CFG.specials.length?CFG.specials.map(function(s,i){return '<button class="row" aria-pressed="'+(S.sel===i)+'" data-sel="'+i+'">'+esc(spx(s).name)+'</button>'}).join("")+(S.sel>=0&&CFG.specials[S.sel]?'<div class="pts" id="spdesc"><div class="lbl" style="margin-top:0">'+esc(spx(CFG.specials[S.sel]).name)+'</div><div>'+(esc(spx(CFG.specials[S.sel]).description)||"Ask Sydney what’s in this one.")+'</div><button class="primary" data-act="orderspecial">Order this</button></div>':''):'<p class="sub">No specials right now. Check back soon.</p>');
   }else if(v==="opts"){
@@ -286,7 +299,7 @@ function render(){
   }else if(v==="reorder"){
     h=back("home")+'<h2>Reorder favorite</h2>'+sendBlock(fav||[],"sendfav")+'<button class="ghost" data-act="new">Start a new order instead</button>';
   }
-  app.innerHTML=mast()+h+'<p class="footer-note">SYDNEY’S SIPS · A LITTLE CUP OF HAPPY</p>'+bar();
+  app.innerHTML=mast()+h+'<p class="footer-note">SYDNEY’S SIPS · A LITTLE CUP OF HAPPY</p>'+(v==='home'?'<button id="manage">Manage inventory</button>':'')+bar();
 }
 function curItems(){return S.view==="reorder"?(getFav()||[]):S.cart}
 function launchSms(a,items){
@@ -337,7 +350,158 @@ app.addEventListener("click",function(e){
 });
 document.addEventListener("visibilitychange",function(){if(!document.hidden)render()});
 render();
-try{fetch("menu.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.phone&&j.specials&&j.syrups){CFG=Object.assign({},CFG,j);render()}}).catch(function(){})}catch(e){}
+try{fetch("menu.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.phone&&j.specials&&j.syrups&&!window.stockPublished){CFG=Object.assign({},CFG,j);if(S.view==="special")S.sel=-1;if(S.view==="opts"||S.view==="special"&&!CFG.milks.length)go("pick");else render()}}).catch(function(){})}catch(e){}
+</script>
+<style>
+#stock{width:min(96vw,510px);padding:0;border:0;border-radius:24px;background:#fdfaf7;color:var(--ink);max-height:92dvh;overscroll-behavior:contain}
+#stock::backdrop{background:#152c24a8}
+body:has(#stock[open]){overflow:hidden}
+#stock header,#stock footer{position:sticky;z-index:1;background:#fdfaf7;padding:16px 18px}
+#stock header{top:0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+#stock footer{bottom:0;border-top:1px solid var(--line);padding-bottom:max(16px,env(safe-area-inset-bottom))}
+#stock h2{font-size:29px;margin:0}
+#stock button{min-height:44px}
+#stock .close{width:44px;border-radius:100%;text-align:center;background:#f5d2cf;font-size:24px}
+#stock section{padding:16px 18px}
+#stock p,#notice{font-size:14px;line-height:1.45;margin:6px 0}
+#stock a{color:var(--acc);font-weight:700}
+#stock select{margin-bottom:12px}
+#stock article{border:1px solid var(--line);border-radius:17px;padding:12px;margin-bottom:10px;background:white}
+#stock textarea{resize:vertical;min-height:88px;margin-top:6px}
+#stock .actions{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+#stock .remove{color:#933d3e;background:none;width:auto;padding:0 8px}
+#stock .chip[aria-pressed=false]{background:#f4d9d8;color:#733332}
+#stock :disabled{opacity:.6}
+#stock [hidden]{display:none}
+#manage{margin:6px auto 0;color:var(--acc);font-size:13px;width:auto;background:none;text-decoration:underline;min-height:44px}
+main:has(.welcome) #manage{grid-column:1/-1}
+</style>
+<dialog id="stock" aria-labelledby="stockTitle">
+<header><h2 id="stockTitle">Inventory</h2><button class="close" aria-label="Close inventory">×</button></header>
+<section id="loginStock">
+<strong>Barista access</strong>
+<p>Connect to load the latest menu and publish changes for everyone. Use a fine-grained GitHub token limited to <b>jtirby37/SydneySips</b> with <b>Contents → Read and write</b>. This gives access to repository files. Keep it private.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Sydneys+Sips&contents=write">Create a token on GitHub ↗</a></p>
+<label>GitHub token<input class="in" type="password" id="accessStock" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<p>Sent directly to GitHub. Cleared when you close the editor.</p>
+</section>
+<section id="inventoryList" hidden>
+<label>Category<select id="category" class="in"></select></label>
+<p>Tap In stock to mark an item sold out. Specials are separate recipes, so update their availability separately.</p>
+<div id="products"></div>
+<button id="addStock" class="chip">＋ Add item</button>
+</section>
+<footer><div id="notice" role="status"></div><button id="publishStock" class="primary">Connect to GitHub</button></footer>
+</dialog>
+<script>
+(function(){
+const dlg=$('stock'), access=$('accessStock'), action=$('publishStock'), category=$('category'), list=$('products'), msg=$('notice')
+const groups={specials:'Specials',milks:'Milks',syrups:'Syrups',sauces:'Sauces',foams:'Cold foams'}
+const endpoint='https://api.github.com/repos/jtirby37/SydneySips/contents/menu.json'
+let token='',sha='',data,rows,dirty=false,busy=false
+for(const k in groups) category.add(new Option(groups[k],k))
+function close(){
+ if(busy||dirty&&!confirm('Discard unpublished changes?'))return
+ dlg.close()
+}
+function clear(){
+ token=sha=access.value=msg.textContent=''
+ data=rows=null
+ dirty=false
+ list.replaceChildren()
+ category.selectedIndex=0
+ $('loginStock').hidden=false
+ $('inventoryList').hidden=true
+ action.textContent='Connect to GitHub'
+}
+dlg.querySelector('.close').onclick=close
+dlg.oncancel=e=>{e.preventDefault();close()}
+dlg.onclose=clear
+window.addEventListener('pagehide',()=>{if(dlg.open)dlg.close();clear()})
+app.addEventListener('click',e=>{if(e.target.id==='manage')dlg.showModal()})
+function changed(){dirty=true;msg.textContent='Unpublished changes'}
+function draw(){
+ const k=category.value
+ list.innerHTML=rows[k].map((r,i)=>'<article><input class="in" aria-label="Item name '+(i+1)+'" placeholder="Item name" value="'+esc(r.name)+'">'+(k==='specials'?'<textarea class="in" aria-label="Description" placeholder="Description">'+esc(r.description||'')+'</textarea>':'')+'<div class="actions"><button class="chip" aria-pressed="'+r.on+'">'+(r.on?'✓ In stock':'Sold out')+'</button><button class="remove">Remove</button></div></article>').join('')
+ Array.from(list.children).forEach((el,i)=>{
+  const r=rows[k][i]
+  el.oninput=e=>{r[e.target.tagName==='INPUT'?'name':'description']=e.target.value;changed()}
+  el.querySelector('.chip').onclick=e=>{r.on=!r.on;e.currentTarget.setAttribute('aria-pressed',r.on);e.currentTarget.textContent=r.on?'✓ In stock':'Sold out';changed()}
+  el.querySelector('.remove').onclick=()=>{if(!r.name||confirm('Remove '+r.name+' from the menu?')){rows[k].splice(i,1);draw();changed()}}
+ })
+}
+category.onchange=()=>{draw();dlg.scrollTop=0}
+$('addStock').onclick=()=>{
+ rows[category.value].push({name:'',description:'',on:true})
+ draw();changed()
+ const input=list.lastElementChild.querySelector('input')
+ input.focus();input.scrollIntoView({block:'center'})
+}
+function pack(){
+ const menu={...data,soldOut:{...data.soldOut}}
+ for(const k in groups){
+  const seen=new Set()
+  menu[k]=[];menu.soldOut[k]=[]
+  for(const [i,r] of rows[k].entries()){
+   const name=r.name.trim(),id=name.toLowerCase()
+   if(!name||seen.has(id)||['none','no milk','no cold foam'].includes(id)){
+    category.value=k;draw()
+    const input=list.children[i].querySelector('input')
+    input.focus();input.scrollIntoView({block:'center'})
+    throw Error('Enter a unique item name in '+groups[k]+'. Avoid blank or reserved names.')
+   }
+   seen.add(id)
+   const item=k==='specials'?{...r.raw,name,description:r.description.trim()}:name
+   ;(r.on?menu[k]:menu.soldOut[k]).push(item)
+  }
+ }
+ return menu
+}
+async function api(body){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000)
+ try{
+  const res=await fetch(endpoint+(body?'':'?ref=main'),{method:body?'PUT':'GET',cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,signal:ctrl.signal})
+  if(!res.ok)throw Error(res.status===409||res.status===422?'Menu changed or update rejected. Close and reconnect before retrying.':res.status===401||res.status===403||res.status===404?'Check token access to SydneySips and Contents read/write permissions.':'GitHub returned '+res.status+'. Reconnect to verify the latest menu.')
+  return await res.json()
+ }finally{clearTimeout(timer)}
+}
+action.onclick=async()=>{
+ if(busy)return
+ if(!rows){
+  token=access.value.trim();access.value=''
+  if(!token.startsWith('github_pat_')){token='';msg.textContent='Enter a fine-grained GitHub token.';return}
+ }else if(!dirty){msg.textContent='No changes to publish.';return}
+ busy=true;action.disabled=true;$('inventoryList').inert=true
+ msg.textContent=rows?'Publishing…':'Loading menu…'
+ try{
+  if(!rows){
+   const file=await api()
+   data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0))))
+   sha=file.sha
+   const prepared={}
+   for(const k in groups){
+    prepared[k]=[true,false].flatMap(on=>((on?data[k]:data.soldOut?.[k])||[]).map(x=>{
+     const raw=spx(x)
+     return {raw,name:raw.name,description:raw.description||'',on}
+    }))
+   }
+   rows=prepared
+   $('loginStock').hidden=true;$('inventoryList').hidden=false
+   draw();dlg.scrollTop=0;action.textContent='Publish menu';msg.textContent=''
+  }else{
+   const menu=pack()
+   const bytes=new TextEncoder().encode(JSON.stringify(menu,null,2)+'\n')
+   const result=await api({message:'Update café inventory',branch:'main',sha,content:btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''))})
+   sha=result.content.sha;data=menu;dirty=false
+   window.stockPublished=true;CFG=Object.assign({},CFG,menu);render()
+   msg.textContent='Saved to GitHub. Other devices will see the menu after deployment and refresh.'
+  }
+ }catch(err){
+  if(!rows)token=''
+  msg.textContent=err.name==='Error'?err.message:'Could not confirm the update. Reconnect to check GitHub.'
+ }finally{busy=false;action.disabled=false;$('inventoryList').inert=false}
+}
+})()
 </script>
 </body>
 </html>
